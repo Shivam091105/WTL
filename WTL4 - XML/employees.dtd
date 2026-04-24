@@ -1,0 +1,36 @@
+<!ELEMENT employees (employee+)>
+
+<!ELEMENT employee (name, department, salary, city, gender)>
+
+<!-- IMAGE NOTATION -->
+<!NOTATION JPG SYSTEM "image/jpeg">
+<!NOTATION PNG SYSTEM "image/png">
+
+<!-- IMAGE ENTITY -->
+<!ENTITY emp1 SYSTEM "emp1.jpg" NDATA JPG>
+
+<!ATTLIST employee
+    emp_id CDATA #REQUIRED
+    type (permanent | contract) #IMPLIED
+    photo ENTITY #IMPLIED
+    photo_type NOTATION (JPG | PNG) #IMPLIED
+>
+
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT department (#PCDATA)>
+<!ELEMENT salary (#PCDATA)>
+<!ELEMENT city (#PCDATA)>
+<!ELEMENT gender (#PCDATA)><!ELEMENT employees (employee+)>
+
+<!ELEMENT employee (name, department, salary, city, gender)>
+
+<!ATTLIST employee
+    emp_id CDATA #REQUIRED
+    type (permanent | contract) #IMPLIED
+>
+
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT department (#PCDATA)>
+<!ELEMENT salary (#PCDATA)>
+<!ELEMENT city (#PCDATA)>
+<!ELEMENT gender (#PCDATA)>

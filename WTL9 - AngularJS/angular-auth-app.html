@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="authApp">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Auth App — AngularJS</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:    #1a1a2e;
+    --ink2:   #4a4a6a;
+    --subtle: #8888aa;
+    --surface: #ffffff;
+    --panel:   #f7f7fb;
+    --border:  #e4e4f0;
+    --accent:  #5348d4;
+    --accent2: #7c6ef5;
+    --danger:  #d84040;
+    --success: #2a9d5c;
+    --radius:  14px;
+    --transition: 0.22s cubic-bezier(.4,0,.2,1);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--panel);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% -10%, rgba(83,72,212,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 85% 110%, rgba(124,110,245,0.10) 0%, transparent 55%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .geo {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.06;
+    background: var(--accent);
+  }
+  .geo-1 { width: 420px; height: 420px; top: -140px; left: -100px; }
+  .geo-2 { width: 280px; height: 280px; bottom: -80px; right: -60px; }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    background: var(--surface);
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    width: 100%;
+    max-width: 430px;
+    overflow: hidden;
+    box-shadow: 0 4px 40px rgba(83,72,212,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .card-header {
+    padding: 2.5rem 2.5rem 2rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, rgba(83,72,212,0.04) 0%, transparent 60%);
+  }
+
+  .logo-mark {
+    width: 44px; height: 44px;
+    background: var(--accent);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+  .logo-mark svg { width: 22px; height: 22px; fill: #fff; }
+
+  .card-header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.75rem;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 0.35rem;
+  }
+  .card-header p { font-size: 0.875rem; color: var(--subtle); font-weight: 300; }
+
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--subtle);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color var(--transition), background var(--transition);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    letter-spacing: 0.01em;
+  }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    background: rgba(83,72,212,0.03);
+  }
+  .tab-btn:hover:not(.active) { color: var(--ink2); background: var(--panel); }
+
+  .form-body { padding: 2rem 2.5rem 2.5rem; }
+
+  .field { margin-bottom: 1.1rem; }
+  .field label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--ink2);
+    margin-bottom: 0.45rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .input-wrap { position: relative; }
+  .input-wrap svg {
+    position: absolute;
+    left: 13px; top: 50%; transform: translateY(-50%);
+    width: 16px; height: 16px;
+    color: var(--subtle);
+    pointer-events: none;
+    transition: color var(--transition);
+  }
+
+  .field input {
+    width: 100%;
+    height: 44px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--panel);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    color: var(--ink);
+    padding: 0 0.9rem 0 2.5rem;
+    transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+    outline: none;
+    -webkit-appearance: none;
+  }
+  .field input::placeholder { color: var(--subtle); font-weight: 300; }
+  .field input:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px rgba(83,72,212,0.10);
+  }
+  .field input:focus + svg,
+  .input-wrap:focus-within svg { color: var(--accent); }
+  .field input.ng-invalid.ng-touched { border-color: var(--danger); }
+  .field input.ng-invalid.ng-touched:focus { box-shadow: 0 0 0 3px rgba(216,64,64,0.10); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+  .err-msg {
+    font-size: 0.75rem;
+    color: var(--danger);
+    margin-top: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .err-msg::before { content: '!'; font-weight: 700; }
+
+  .password-strength {
+    margin-top: 0.45rem;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .strength-bar {
+    height: 3px;
+    flex: 1;
+    border-radius: 99px;
+    background: var(--border);
+    transition: background 0.3s;
+  }
+  .strength-label { font-size: 0.7rem; color: var(--subtle); margin-left: 6px; white-space: nowrap; }
+
+  .submit-btn {
+    width: 100%;
+    height: 46px;
+    margin-top: 1.5rem;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .submit-btn:hover:not(:disabled) {
+    background: var(--accent2);
+    box-shadow: 0 6px 20px rgba(83,72,212,0.28);
+    transform: translateY(-1px);
+  }
+  .submit-btn:active:not(:disabled) { transform: translateY(0); }
+  .submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  .alert {
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.4;
+  }
+  .alert.success { background: rgba(42,157,92,0.1); color: #1d7a48; border: 1px solid rgba(42,157,92,0.2); }
+  .alert.error   { background: rgba(216,64,64,0.08); color: var(--danger); border: 1px solid rgba(216,64,64,0.18); }
+  .alert svg { flex-shrink: 0; margin-top: 1px; }
+
+  .divider {
+    text-align: center;
+    margin: 1rem 0;
+    font-size: 0.8rem;
+    color: var(--subtle);
+    position: relative;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: calc(50% - 2rem);
+    height: 1px;
+    background: var(--border);
+  }
+  .divider::before { left: 0; }
+  .divider::after  { right: 0; }
+
+  .users-panel {
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    padding: 1.25rem 2.5rem 1.5rem;
+  }
+  .users-panel h3 {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--subtle);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.75rem;
+  }
+  .user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 3px 10px 3px 3px;
+    margin: 2px;
+    font-size: 0.78rem;
+    color: var(--ink2);
+  }
+  .user-avatar {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.6rem;
+    font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    text-transform: uppercase;
+  }
+  .no-users { font-size: 0.8rem; color: var(--subtle); font-style: italic; }
+
+  .logged-in-card {
+    position: relative; z-index: 1;
+    background: var(--surface);
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    width: 100%; max-width: 430px;
+    overflow: hidden;
+    box-shadow: 0 4px 40px rgba(83,72,212,0.08);
+    text-align: center;
+  }
+  .logged-in-banner {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    padding: 2.5rem 2rem 2rem;
+    color: #fff;
+  }
+  .logged-in-banner .avatar-lg {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    margin: 0 auto 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+  }
+  .logged-in-banner h2 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; margin-bottom: 0.25rem; }
+  .logged-in-banner p { font-size: 0.875rem; opacity: 0.8; }
+
+  .logged-in-body { padding: 2rem 2.5rem; }
+  .info-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.875rem;
+  }
+  .info-row:last-of-type { border-bottom: none; }
+  .info-row .label { color: var(--subtle); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .info-row .value { color: var(--ink); font-weight: 500; }
+
+  .logout-btn {
+    margin-top: 1.5rem;
+    width: 100%;
+    height: 44px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    background: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--ink2);
+    cursor: pointer;
+    font-weight: 500;
+    transition: border-color var(--transition), color var(--transition), background var(--transition);
+  }
+  .logout-btn:hover { border-color: var(--danger); color: var(--danger); background: rgba(216,64,64,0.04); }
+
+  .slide-in { animation: slideIn 0.32s cubic-bezier(.4,0,.2,1); }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media(max-width: 480px) {
+    .form-body { padding: 1.5rem; }
+    .card-header { padding: 2rem 1.5rem 1.5rem; }
+    .two-col { grid-template-columns: 1fr; }
+    .users-panel { padding: 1rem 1.5rem 1.25rem; }
+  }
+</style>
+</head>
+<body ng-controller="AuthController">
+
+  <div class="geo geo-1"></div>
+  <div class="geo geo-2"></div>
+
+  <!-- LOGGED IN STATE -->
+  <div class="logged-in-card slide-in" ng-if="currentUser">
+    <div class="logged-in-banner">
+      <div class="avatar-lg">{{currentUser.firstName[0]}}{{currentUser.lastName[0]}}</div>
+      <h2>Welcome back,<br/>{{currentUser.firstName}}!</h2>
+      <p>You're signed in successfully.</p>
+    </div>
+    <div class="logged-in-body">
+      <div class="info-row">
+        <span class="label">Full name</span>
+        <span class="value">{{currentUser.firstName}} {{currentUser.lastName}}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Username</span>
+        <span class="value">@{{currentUser.username}}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Member since</span>
+        <span class="value">{{currentUser.joinedAt}}</span>
+      </div>
+      <button class="logout-btn" ng-click="logout()">Sign out</button>
+    </div>
+  </div>
+
+  <!-- AUTH CARD -->
+  <div class="card slide-in" ng-if="!currentUser">
+
+    <div class="card-header">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+      </div>
+      <h1 ng-if="activeTab==='register'">Create account</h1>
+      <h1 ng-if="activeTab==='login'">Welcome back</h1>
+      <p ng-if="activeTab==='register'">Join us — it only takes a moment.</p>
+      <p ng-if="activeTab==='login'">Sign in to continue to your account.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn" ng-class="{active: activeTab==='login'}" ng-click="setTab('login')">Sign in</button>
+      <button class="tab-btn" ng-class="{active: activeTab==='register'}" ng-click="setTab('register')">Register</button>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="form-body" ng-if="activeTab==='register'" ng-form="regForm">
+
+      <div class="alert success" ng-if="regSuccess">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        {{regSuccess}}
+      </div>
+      <div class="alert error" ng-if="regError">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        {{regError}}
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label>First name</label>
+          <div class="input-wrap">
+            <input type="text" name="firstName" placeholder="Alice"
+                   ng-model="reg.firstName"
+                   ng-minlength="2" required />
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="err-msg" ng-if="regForm.firstName.$error.required && regForm.firstName.$touched">Required</div>
+          <div class="err-msg" ng-if="regForm.firstName.$error.minlength && regForm.firstName.$touched">Min 2 chars</div>
+        </div>
+        <div class="field">
+          <label>Last name</label>
+          <div class="input-wrap">
+            <input type="text" name="lastName" placeholder="Smith"
+                   ng-model="reg.lastName"
+                   ng-minlength="2" required />
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="err-msg" ng-if="regForm.lastName.$error.required && regForm.lastName.$touched">Required</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Username</label>
+        <div class="input-wrap">
+          <input type="text" name="username" placeholder="alice_smith"
+                 ng-model="reg.username"
+                 ng-minlength="3" ng-pattern="/^[a-zA-Z0-9_]+$/" required />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+        </div>
+        <div class="err-msg" ng-if="regForm.username.$error.required && regForm.username.$touched">Required</div>
+        <div class="err-msg" ng-if="regForm.username.$error.minlength && regForm.username.$touched">Min 3 chars</div>
+        <div class="err-msg" ng-if="regForm.username.$error.pattern && regForm.username.$touched">Letters, numbers & underscores only</div>
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <div class="input-wrap">
+          <input type="password" name="password" placeholder="Min. 6 characters"
+                 ng-model="reg.password"
+                 ng-minlength="6" required
+                 ng-change="updateStrength()" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div class="password-strength" ng-if="reg.password">
+          <div class="strength-bar" ng-style="{'background': strength >= 1 ? strengthColor : ''}"></div>
+          <div class="strength-bar" ng-style="{'background': strength >= 2 ? strengthColor : ''}"></div>
+          <div class="strength-bar" ng-style="{'background': strength >= 3 ? strengthColor : ''}"></div>
+          <span class="strength-label">{{strengthLabel}}</span>
+        </div>
+        <div class="err-msg" ng-if="regForm.password.$error.required && regForm.password.$touched">Required</div>
+        <div class="err-msg" ng-if="regForm.password.$error.minlength && regForm.password.$touched">Min 6 characters</div>
+      </div>
+
+      <button class="submit-btn" ng-click="register(regForm)" ng-disabled="regForm.$invalid">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        Create account
+      </button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="form-body" ng-if="activeTab==='login'" ng-form="loginForm">
+
+      <div class="alert error" ng-if="loginError">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        {{loginError}}
+      </div>
+
+      <div class="field">
+        <label>Username</label>
+        <div class="input-wrap">
+          <input type="text" name="username" placeholder="your_username"
+                 ng-model="login.username" required />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+        </div>
+        <div class="err-msg" ng-if="loginForm.username.$error.required && loginForm.username.$touched">Enter your username</div>
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <div class="input-wrap">
+          <input type="password" name="password" placeholder="••••••••"
+                 ng-model="login.password" required />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div class="err-msg" ng-if="loginForm.password.$error.required && loginForm.password.$touched">Enter your password</div>
+      </div>
+
+      <button class="submit-btn" ng-click="loginUser(loginForm)" ng-disabled="loginForm.$invalid">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        Sign in
+      </button>
+
+    </div>
+
+    <!-- Registered Users Preview -->
+    <div class="users-panel" ng-if="users.length > 0">
+      <h3>Registered users ({{users.length}})</h3>
+      <span class="user-chip" ng-repeat="u in users">
+        <span class="user-avatar">{{u.firstName[0]}}{{u.lastName[0]}}</span>
+        @{{u.username}}
+      </span>
+    </div>
+    <div class="users-panel" ng-if="users.length === 0">
+      <h3>Registered users</h3>
+      <span class="no-users">No accounts yet — be the first!</span>
+    </div>
+
+  </div>
+
+<script>
+angular.module('authApp', [])
+.controller('AuthController', ['$scope', function($scope) {
+
+  $scope.activeTab = 'register';
+  $scope.users = [];
+  $scope.currentUser = null;
+  $scope.reg = {};
+  $scope.login = {};
+  $scope.regError = '';
+  $scope.regSuccess = '';
+  $scope.loginError = '';
+  $scope.strength = 0;
+  $scope.strengthLabel = '';
+  $scope.strengthColor = '';
+
+  $scope.setTab = function(tab) {
+    $scope.activeTab = tab;
+    $scope.regError = '';
+    $scope.regSuccess = '';
+    $scope.loginError = '';
+  };
+
+  $scope.updateStrength = function() {
+    var pw = $scope.reg.password || '';
+    var score = 0;
+    if (pw.length >= 6) score++;
+    if (pw.length >= 10) score++;
+    if (/[A-Z]/.test(pw) && /[0-9!@#$%^&*]/.test(pw)) score++;
+    $scope.strength = score;
+    var map = {
+      1: { label: 'Weak',   color: '#d84040' },
+      2: { label: 'Fair',   color: '#e67e22' },
+      3: { label: 'Strong', color: '#2a9d5c' }
+    };
+    if (map[score]) {
+      $scope.strengthLabel = map[score].label;
+      $scope.strengthColor = map[score].color;
+    } else {
+      $scope.strengthLabel = '';
+      $scope.strengthColor = '';
+    }
+  };
+
+  $scope.register = function(form) {
+    if (form.$invalid) { angular.forEach(form, function(c) { if (c && c.$setTouched) c.$setTouched(); }); return; }
+    $scope.regError = '';
+    $scope.regSuccess = '';
+
+    var exists = $scope.users.some(function(u) { return u.username.toLowerCase() === $scope.reg.username.toLowerCase(); });
+    if (exists) { $scope.regError = 'Username already taken. Choose another.'; return; }
+
+    var now = new Date();
+    var joined = now.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+
+    $scope.users.push({
+      firstName: $scope.reg.firstName,
+      lastName: $scope.reg.lastName,
+      username: $scope.reg.username,
+      password: $scope.reg.password,
+      joinedAt: joined
+    });
+
+    $scope.regSuccess = 'Account created for @' + $scope.reg.username + '! You can now sign in.';
+    $scope.reg = {};
+    form.$setPristine();
+    form.$setUntouched();
+    $scope.strength = 0;
+
+    setTimeout(function() {
+      $scope.$apply(function() {
+        $scope.regSuccess = '';
+        $scope.activeTab = 'login';
+      });
+    }, 2200);
+  };
+
+  $scope.loginUser = function(form) {
+    if (form.$invalid) { angular.forEach(form, function(c) { if (c && c.$setTouched) c.$setTouched(); }); return; }
+    $scope.loginError = '';
+
+    var user = $scope.users.find(function(u) {
+      return u.username.toLowerCase() === $scope.login.username.toLowerCase() && u.password === $scope.login.password;
+    });
+
+    if (!user) { $scope.loginError = 'Incorrect username or password. Please try again.'; return; }
+
+    $scope.currentUser = user;
+    $scope.login = {};
+    form.$setPristine();
+    form.$setUntouched();
+  };
+
+  $scope.logout = function() {
+    $scope.currentUser = null;
+    $scope.loginError = '';
+    $scope.activeTab = 'login';
+  };
+
+}]);
+</script>
+</body>
+</html>

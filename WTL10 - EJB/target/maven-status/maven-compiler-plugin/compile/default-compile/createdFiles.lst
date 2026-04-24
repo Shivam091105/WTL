@@ -1,0 +1,3 @@
+com\bank\servlet\BankServlet.class
+com\bank\ejb\BankRemote.class
+com\bank\ejb\BankBean.class

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="PageTurner - Book Review Website" />
+    <title>PageTurner - Home</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+        .hero {
+            background-color: #5a3010;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            color: #ffcc88;
+            border: none;
+        }
+
+        .review-box {
+            border: 1px solid #cccccc;
+            padding: 12px;
+            margin-bottom: 15px;
+            background-color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>PageTurner</h1>
+        <p><em>A social platform for book reviews</em></p>
+    </header>
+    
+    <nav>
+        <a href="index.htm">Home</a>
+        <a href="browse.htm">Browse Books</a>
+        <a href="review3.htm">Write a Review</a>
+        <a href="profile3.htm" target="_blank">My Profile</a>
+    </nav>
+
+    <section class="hero">
+        <h2>Discover Your Next Favourite Book</h2>
+        <p>Read and write reviews. Share your thoughts with fellow readers.</p>
+        <a href="browse.htm" style="color: #ffcc88;">Browse Books &rarr;</a>
+    </section>
+
+    <br />
+    <hr />
+
+    <section>
+        <h2>Recent Reviews</h2>
+
+        <article class="review-box">
+            <h3>Atomic Habits</h3>
+            <p>by <em>James Clear</em> | Genre: <abbr title="Non-Fiction">NF</abbr></p>
+            <p>Rating: <strong>★★★★☆</strong></p>
+            <p>Community Score: <meter value="4.1" min="0" max="5"></meter> 4.1/5</p>
+            <blockquote>
+                "Very practical. The 1% better every day idea changed how I think about habits."
+            </blockquote>
+            <p><small>Reviewed by <strong>ravi_bookworm</strong> &middot; 5 hours ago</small></p>
+        </article>
+
+        <article class="review-box">
+            <h3>1984</h3>
+            <p>by <em>George Orwell</em> | Genre: <abbr title="Classic Fiction">CF</abbr></p>
+            <p>Rating: <strong>★★★★★</strong></p>
+            <p>Community Score: <meter value="4.8" min="0" max="5"></meter> 4.8/5</p>
+            <blockquote>
+                "A <del>scary</del> <ins>terrifyingly relevant</ins> masterpiece. Must read."
+            </blockquote>
+            <p><small>Reviewed by <strong>priya_pages</strong> &middot; Yesterday</small></p>
+        </article>
+
+        <p><a href="browse.htm">See all reviews &rarr;</a></p>
+    </section>
+
+    <hr />
+
+    <section>
+        <h2>Trending This Week</h2>
+        <ol>
+            <li>The Midnight Library</li>
+            <li>Fourth Wing</li>
+            <li>Tomorrow, and Tomorrow, and Tomorrow</li>
+            <li>Intermezzo</li>
+            <li>James</li>
+        </ol>
+    </section>
+
+    <section>
+        <h2>Browse by Genre</h2>
+        <ul>
+            <li><a href="browse.htm">Fiction</a></li>
+            <li><a href="browse.htm">Fantasy</a></li>
+            <li><a href="browse.htm">Sci-Fi</a></li>
+            <li><a href="browse.htm">Self-Help</a></li>
+            <li><a href="browse.htm">History</a></li>
+            <li><a href="browse.htm">Mystery</a></li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Quote of the Day</h2>
+        <blockquote style="font-size: 16px; font-style: italic;">
+            "A reader lives a thousand lives before he dies. The man who never reads lives only one."
+            <br />
+            <cite>— George R.R. Martin</cite>
+        </blockquote>
+    </section>
+
+    <footer>
+        <address>
+            PageTurner &middot; Pune, Maharashtra, India<br />
+            Email: <a href="mailto:hello@pageturner.in">hello@pageturner.in</a>
+        </address>
+        <p>&copy; 2025 PageTurner. Made for book lovers.</p>
+    </footer>
+
+
+    <!--JavaScript-->
+    <script>
+
+        // prompt()
+        var name = prompt("Welcome to PageTurner!\nWhat is your name?");
+
+        //alert()
+        if (name != null && name.trim() != "") {
+            alert("Hello, " + name + "! Happy reading!");
+        } 
+        else {
+            alert("Welcome to PageTurner! Happy reading!");
+        }
+
+    </script>
+
+</body>
+</html>

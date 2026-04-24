@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>My Profile - PageTurner</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+        .profile-box {
+            background-color: #5a3010;
+            color: white;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .review-box {
+            border: 1px solid #cccccc;
+            padding: 12px;
+            margin-bottom: 12px;
+            background-color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>PageTurner</h1>
+
+    <nav>
+        <a href="index.htm">Home</a>
+        <a href="browse.htm">Browse Books</a>
+        <a href="review.htm">Write a Review</a>
+        <a href="profile.htm">My Profile</a>
+    </nav>
+
+    <!-- PROFILE HEADER -->
+    <div class="profile-box">
+        <h2 style="color: #ffcc88; border: none;">shvm</h2>
+        <p>Bibliophile from Pune. I mostly read fiction and fantasy.</p>
+    </div>
+
+    <!-- STATS TABLE -->
+    <h2>My Stats</h2>
+    <table style="width: auto;">
+        <thead>
+            <tr>
+                <th>Stat</th>
+                <th>Count</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Books Read</td><td>47</td></tr>
+            <tr><td>Reviews Written</td><td>32</td></tr>
+            <tr><td>Followers</td><td>128</td></tr>
+        </tbody>
+    </table>
+
+    <br />
+
+    <hr />
+
+    <!-- CURRENTLY READING -->
+    <h2>Currently Reading</h2>
+    <ul>
+        <li>
+            <strong>White Nights</strong> - Dostoyevsky<br />
+            Progress: <progress value="65" max="100"></progress> 65%
+        </li>
+        <li>
+            <strong>Intermezzo</strong> - Sally Rooney<br />
+            Progress: <progress value="30" max="100"></progress> 30%
+        </li>
+    </ul>
+
+    <hr />
+
+    <!-- MY REVIEWS -->
+    <h2>My Recent Reviews</h2>
+
+    <div class="review-box">
+        <h3>Atomic Habits — ★★★★☆</h3>
+        <blockquote>"Practical but a bit repetitive. The habit loop idea is useful."</blockquote>
+        <small>3 likes</small>
+    </div>
+
+    <hr />
+
+    <!-- EDIT PROFILE FORM -->
+    <h2><a name="edit">Edit Profile</a></h2>
+    <form action="#" method="post">
+
+        <label for="edit-name">Display Name:</label><br />
+        <input type="text" id="edit-name" name="display_name" placeholder="Enter name!" />
+        <br />
+
+        <label for="edit-bio">Bio:</label><br />
+        <textarea id="edit-bio" name="bio" rows="3" cols="40" placeholder="Tell us about yourself!"></textarea>
+        <br />
+
+        <label for="edit-email">Email:</label><br />
+        <input type="email" id="edit-email" name="email" placeholder="abc@example.com" />
+        <br /><br />
+
+        <button type="submit">Save Changes</button>
+    </form>
+
+    <footer>
+        <address>
+            PageTurner &middot; Pune, India<br />
+            <a href="mailto:hello@pageturner.in">hello@pageturner.in</a>
+        </address>
+        <p>&copy; 2025 PageTurner</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE validators PUBLIC
+        "-//Apache Struts//XWork Validator 1.0.3//EN"
+        "http://struts.apache.org/dtds/xwork-validator-1.0.3.dtd">
+
+<validators>
+    <!-- Field: Name -->
+    <field name="name">
+        <field-validator type="requiredstring">
+            <param name="trim">true</param>
+            <message>Name cannot be blank.</message>
+        </field-validator>
+        <field-validator type="regex">
+            <param name="regexExpression"><![CDATA[^[a-zA-Z\s]+$]]></param>
+            <message>Please enter a correct name (alphabets and spaces only).</message>
+        </field-validator>
+    </field>
+
+    <!-- Field: Mobile -->
+    <field name="mobile">
+        <field-validator type="requiredstring">
+            <param name="trim">true</param>
+            <message>Mobile number cannot be blank.</message>
+        </field-validator>
+        <field-validator type="regex">
+            <param name="regexExpression"><![CDATA[^\d{10}$]]></param>
+            <message>Please enter a valid 10-digit mobile number.</message>
+        </field-validator>
+    </field>
+
+    <!-- Field: Email -->
+    <field name="email">
+        <field-validator type="requiredstring">
+            <param name="trim">true</param>
+            <message>Email ID cannot be blank.</message>
+        </field-validator>
+        <field-validator type="email">
+            <message>Please enter a valid email address.</message>
+        </field-validator>
+    </field>
+</validators>

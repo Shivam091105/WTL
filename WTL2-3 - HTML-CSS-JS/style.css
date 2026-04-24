@@ -1,0 +1,93 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f0e8;
+    color: #333333;
+    margin: 20px;
+}
+
+h1 {
+    color: #5a3010;
+}
+
+h2 {
+    color: #7a4020;
+    border-bottom: 1px solid #aaaaaa;
+    padding-bottom: 4px;
+}
+
+h3 {
+    color: #8a5030;
+}
+
+a {
+    color: #c04010;
+}
+
+a:hover {
+    color: #ff6622;
+}
+
+/* Navigation bar */
+nav {
+    background-color: #5a3010;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+nav a {
+    color: white;
+    margin-right: 15px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Table styling */
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th {
+    background-color: #5a3010;
+    color: white;
+    padding: 8px;
+    text-align: left;
+}
+
+td {
+    padding: 8px;
+    border: 1px solid #cccccc;
+}
+
+/* Form styling */
+input, select, textarea {
+    width: 250px;
+    padding: 6px;
+    margin: 4px 0;
+    border: 1px solid #aaaaaa;
+}
+
+button {
+    background-color: #c04010;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #5a3010;
+}
+
+
+footer {
+    margin-top: 30px;
+    border-top: 2px solid #5a3010;
+    padding-top: 10px;
+    font-size: 13px;
+    color: #666666;
+}

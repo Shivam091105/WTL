@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?xml-stylesheet type="text/xsl" href="employees.xsl"?>
+
+<!DOCTYPE employees SYSTEM "employees.dtd">
+
+<employees xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="employees.xsd">
+
+    <employee emp_id="101" type="permanent" photo="https://i.pinimg.com/736x/73/b0/23/73b0237680c07460413b7a1d6272a07b.jpg" photo_type="JPG">
+        <name>Shivam</name>
+        <department>IT</department>
+        <salary>50000</salary>
+        <city>Nagpur</city>
+        <gender>male</gender>
+    </employee>
+
+    <employee emp_id="102" type="contract">
+        <name>Rahul</name>
+        <department>HR</department>
+        <salary>30000</salary>
+        <city>Pune</city>
+        <gender>male</gender>
+    </employee>
+
+    <employee emp_id="103" type="permanent">
+        <name>Anjali</name>
+        <department>Finance</department>
+        <salary>70000</salary>
+        <city>Mumbai</city>
+        <gender>female</gender>
+    </employee>
+    
+    <employee emp_id="104" type="contract">
+        <name>Priya</name>
+        <department>Marketing</department>
+        <salary>40000</salary>
+        <city>Nagpur</city>
+        <gender>female</gender>
+    </employee>
+
+    <employee emp_id="105" type="permanent">
+        <name>Rohit</name>
+        <department>IT</department>
+        <salary>60000</salary>
+        <city>Pune</city>
+        <gender>male</gender>
+    </employee>
+
+    <employee emp_id="106" type="contract">
+        <name>Neha</name>
+        <department>HR</department>
+        <salary>35000</salary>
+        <city>Mumbai</city>
+        <gender>female</gender>
+    </employee>
+
+    <employee emp_id="107" type="permanent">
+        <name>Vikram</name>
+        <department>Finance</department>
+        <salary>80000</salary>
+        <city>Nagpur</city>
+        <gender>male</gender>
+    </employee>
+
+    <employee emp_id="108" type="contract">
+        <name>Simran</name>
+        <department>Marketing</department>
+        <salary>45000</salary>
+        <city>Pune</city>
+        <gender>female</gender>
+    </employee>
+
+</employees>

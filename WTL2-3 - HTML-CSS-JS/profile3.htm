@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>My Profile - PageTurner</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+        .profile-box {
+            background-color: #5a3010;
+            color: white;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .review-box {
+            border: 1px solid #cccccc;
+            padding: 12px;
+            margin-bottom: 12px;
+            background-color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>PageTurner</h1>
+
+    <nav>
+        <a href="index.htm">Home</a>
+        <a href="browse.htm">Browse Books</a>
+        <a href="review.htm">Write a Review</a>
+        <a href="profile.htm">My Profile</a>
+    </nav>
+
+    <!-- PROFILE HEADER -->
+    <section class="profile-box">
+        <h2 style="color: #ffcc88; border: none;">shvm</h2>
+        <p>Bibliophile from Pune. I mostly read fiction and fantasy.</p>
+    </section>
+
+    <!-- STATS TABLE -->
+    <section>
+        <h2>My Stats</h2>
+        <table style="width: auto;">
+            <thead>
+                <tr>
+                    <th>Stat</th>
+                    <th>Count</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Books Read</td><td>47</td></tr>
+                <tr><td>Reviews Written</td><td>32</td></tr>
+                <tr><td>Followers</td><td>128</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <hr />
+
+    <!-- CURRENTLY READING -->
+    <section>
+        <h2>Currently Reading</h2>
+        <ul>
+            <li>
+                <strong>White Nights</strong> - Dostoyevsky<br />
+                Progress: <progress value="65" max="100"></progress> 65%
+            </li>
+            <li>
+                <strong>Intermezzo</strong> - Sally Rooney<br />
+                Progress: <progress value="30" max="100"></progress> 30%
+            </li>
+        </ul>
+    </section>
+
+    <hr />
+
+    <!-- MY REVIEWS -->
+    <section>
+        <h2>My Recent Reviews</h2>
+
+        <article class="review-box">
+            <h3>Atomic Habits — ★★★★☆</h3>
+            <blockquote>"Practical but a bit repetitive. The habit loop idea is useful."</blockquote>
+            <small>3 likes</small>
+        </article>
+    </section>
+
+    <hr />
+
+    <section>
+        <h2><a name="edit">Edit Profile</a></h2>
+
+        <!-- name="myForm" so we can use document.myForm.fieldName -->
+        <form name="myForm" id="profileForm" onsubmit="return validateProfile()" action="#">
+
+            <label for="edit-name">Display Name: *</label><br />
+            <input type="text" id="edit-name" name="Name" placeholder="Enter name!" />
+            <br />
+
+            <label for="edit-bio">Bio:</label><br />
+            <textarea id="edit-bio" name="Bio" rows="3" cols="40" placeholder="Tell us about yourself!"></textarea>
+            <br />
+
+            <label for="edit-email">Email: *</label><br />
+            <input type="text" id="edit-email" name="EMail" placeholder="abc@example.com" />
+            <br /><br />
+
+            <button type="submit">Save Changes</button>
+
+        </form>
+    </section>
+
+    <footer>
+        <address>
+            PageTurner &middot; Pune, India<br />
+            <a href="mailto:hello@pageturner.in">hello@pageturner.in</a>
+        </address>
+        <p>&copy; 2025 PageTurner</p>
+    </footer>
+
+    <!--JAVASCRIPT-->
+    <script type="text/javascript">
+    <!--
+
+        function validateProfile() {
+            if (document.myForm.Name.value == "") {
+                alert("Please provide your name!");
+                document.myForm.Name.focus();
+                return false;
+            }
+
+            if (document.myForm.Name.value.length < 2) {
+                alert("Name must be at least 2 characters long!");
+                document.myForm.Name.focus();
+                return false;
+            }
+
+            var nameValue = document.myForm.Name.value;
+            var i = 0;
+            while (i < nameValue.length) {
+                var ch = nameValue.charAt(i);
+                if (!((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || ch == ' ')) {
+                    alert("Name can only contain letters and spaces!");
+                    document.myForm.Name.focus();
+                    return false;
+                }
+                i++;
+            }
+
+            if (document.myForm.EMail.value == "") {
+                alert("Please provide your Email!");
+                document.myForm.EMail.focus();
+                return false;
+            }
+
+            var emailID = document.myForm.EMail.value;
+            var atpos   = emailID.indexOf("@");
+            var dotpos  = emailID.lastIndexOf(".");
+
+            if (atpos < 1 || (dotpos - atpos < 2)) {
+                alert("Please enter a correct email ID!");
+                document.myForm.EMail.focus();
+                return false;
+            }
+            if (document.myForm.Bio.value.length > 150) {
+                alert("Bio cannot be more than 150 characters!");
+                document.myForm.Bio.focus();
+                return false;
+            }
+
+            var confirmed = confirm("Save these profile changes?");
+            if (confirmed == false) {
+                return false;
+            }
+            alert("Profile updated successfully!");
+            return true;
+        }
+
+    //-->
+    </script>
+
+</body>
+</html>

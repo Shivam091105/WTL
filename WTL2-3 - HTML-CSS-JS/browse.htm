@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Browse Books - PageTurner</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+        .filter-section {
+            background-color: #ede0cc;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>PageTurner</h1>
+
+    <nav>
+        <a href="index.htm">Home</a>
+        <a href="browse.htm">Browse Books</a>
+        <a href="review.htm">Write a Review</a>
+        <a href="profile.htm" target="_blank">My Profile</a>
+    </nav>
+
+    <h2>Browse Books</h2>
+
+    <!-- SEARCH FORM -->
+    <div class="filter-section">
+        <form action="#" method="get">
+
+            <label for="search">Search:</label><br />
+            <input type="text" id="search" name="search" placeholder="Title or Author..." />
+            <br /><br />
+
+            <label for="genre">Genre:</label><br />
+            <select id="genre" name="genre">
+                <optgroup label="Fiction">
+                    <option value="">All</option>
+                    <option>Fiction</option>
+                    <option>Fantasy</option>
+                    <option>Sci-Fi</option>
+                </optgroup>
+                <optgroup label="Non-Fiction">
+                    <option>Self-Help</option>
+                    <option>History</option>
+                </optgroup>
+            </select>
+            <br /><br />
+
+            <label>Format:</label><br />
+            <input type="radio" name="format" value="all" checked /> All
+            <input type="radio" name="format" value="print" /> Print
+            <input type="radio" name="format" value="ebook" /> eBook
+            <br /><br />
+
+            <button type="submit">Search</button>
+
+        </form>
+    </div>
+
+    <h2>All Books</h2>
+
+    <table>
+        <caption><strong>Top Rated Books on PageTurner</strong></caption>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Genre</th>
+                <th>Rating</th>
+                <th>Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>The Midnight Library</td>
+                <td>Matt Haig</td>
+                <td>Fiction</td>
+                <td>★★★★★</td>
+                <td><a href="book.htm">View</a></td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Atomic Habits</td>
+                <td>James Clear</td>
+                <td>Self-Help</td>
+                <td>★★★★☆</td>
+                <td><a href="book.htm">View</a></td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>1984</td>
+                <td>George Orwell</td>
+                <td>Classic</td>
+                <td>★★★★★</td>
+                <td><a href="book.htm">View</a></td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Dune</td>
+                <td>Frank Herbert</td>
+                <td>Sci-Fi</td>
+                <td>★★★★★</td>
+                <td><a href="book.htm">View</a></td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="6">Showing 4 of 5,320 books</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <br />
+
+    <img src="https://bookstr.com/wp-content/uploads/2022/05/Bibliotheque_de_lAssemblee_Nationale_Lunon-e1653116694142.jpg" alt="Book-Shelf Image" width="500" height="200"
+        style="background-color: #7a5030;"/>
+        <figcaption>Book Shelf</figcaption>
+
+    <br />
+
+    <h3>Common Genres:</h3>
+    <dl>
+        <dt>Fiction</dt>
+        <dd><a href="#">Explore Fiction</a></dd>
+
+        <dt>Fantasy</dt>
+        <dd><a href="#">Explore Fantasy</a></dd>
+
+        <dt>Self-Help</dt>
+        <dd><a href="#">Explore Self-Help</a></dd>
+
+        <dt>Classic</dt>
+        <dd><a href="#">Explore Classic</a></dd>
+    </dl>
+
+    <footer>
+        <p>&copy; 2025 PageTurner &middot; <a href="mailto:hello@pageturner.in" target="_self">hello@pageturner.in</a></p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+24-Apr-2026 11:16:08.504 INFO [main] java.lang.reflect.Method.invoke Server version name:   Apache Tomcat (TomEE)/10.0.27 (9.1.2)
+24-Apr-2026 11:16:08.506 INFO [main] java.lang.reflect.Method.invoke Server built:          Oct 3 2022 14:18:31 UTC
+24-Apr-2026 11:16:08.506 INFO [main] java.lang.reflect.Method.invoke Server version number: 10.0.27.0
+24-Apr-2026 11:16:08.506 INFO [main] java.lang.reflect.Method.invoke OS Name:               Windows 11
+24-Apr-2026 11:16:08.507 INFO [main] java.lang.reflect.Method.invoke OS Version:            10.0
+24-Apr-2026 11:16:08.507 INFO [main] java.lang.reflect.Method.invoke Architecture:          amd64
+24-Apr-2026 11:16:08.507 INFO [main] java.lang.reflect.Method.invoke Java Home:             C:\Program Files\Eclipse Adoptium\jdk-21.0.10.7-hotspot
+24-Apr-2026 11:16:08.508 INFO [main] java.lang.reflect.Method.invoke JVM Version:           21.0.10+7-LTS
+24-Apr-2026 11:16:08.508 INFO [main] java.lang.reflect.Method.invoke JVM Vendor:            Eclipse Adoptium
+24-Apr-2026 11:16:08.508 INFO [main] java.lang.reflect.Method.invoke CATALINA_BASE:         C:\Users\ADMIN\OneDrive\Desktop\Sem-VI\WT\WTL10\target\apache-tomee
+24-Apr-2026 11:16:08.509 INFO [main] java.lang.reflect.Method.invoke CATALINA_HOME:         C:\Users\ADMIN\OneDrive\Desktop\Sem-VI\WT\WTL10\target\apache-tomee
+24-Apr-2026 11:16:08.546 INFO [main] java.lang.reflect.Method.invoke Command line argument: -XX:+HeapDumpOnOutOfMemoryError
+24-Apr-2026 11:16:08.548 INFO [main] java.lang.reflect.Method.invoke Command line argument: -Dorg.apache.catalina.STRICT_SERVLET_COMPLIANCE=false
+24-Apr-2026 11:16:08.548 INFO [main] java.lang.reflect.Method.invoke Command line argument: -Dopenejb.session.manager=org.apache.tomee.catalina.session.QuickSessionManager
+24-Apr-2026 11:16:08.548 INFO [main] java.lang.reflect.Method.invoke Command line argument: -Dtomee.remote.support=true
+24-Apr-2026 11:16:08.549 INFO [main] java.lang.reflect.Method.invoke Command line argument: -Dopenejb.system.apps=false
+24-Apr-2026 11:16:08.549 INFO [main] java.lang.reflect.Method.invoke Command line argument: -Dtomee.jsp-development=true
+24-Apr-2026 11:16:08.549 INFO [main] java.lang.reflect.Method.invoke Command line argument: -Djava.util.logging.config.file=C:\Users\ADMIN\OneDrive\Desktop\Sem-VI\WT\WTL10\target\apache-tomee\conf\logging.properties
+24-Apr-2026 11:16:08.550 INFO [main] java.lang.reflect.Method.invoke Command line argument: -javaagent:C:\Users\ADMIN\OneDrive\Desktop\Sem-VI\WT\WTL10\target\apache-tomee\lib\openejb-javaagent.jar
+24-Apr-2026 11:16:08.551 INFO [main] java.lang.reflect.Method.invoke Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+24-Apr-2026 11:16:08.551 INFO [main] java.lang.reflect.Method.invoke Command line argument: -Djava.io.tmpdir=C:\Users\ADMIN\OneDrive\Desktop\Sem-VI\WT\WTL10\target\apache-tomee\temp
+24-Apr-2026 11:16:08.551 INFO [main] java.lang.reflect.Method.invoke Command line argument: -Dcatalina.base=C:\Users\ADMIN\OneDrive\Desktop\Sem-VI\WT\WTL10\target\apache-tomee
+24-Apr-2026 11:16:08.551 INFO [main] java.lang.reflect.Method.invoke Command line argument: -Dcatalina.home=C:\Users\ADMIN\OneDrive\Desktop\Sem-VI\WT\WTL10\target\apache-tomee
+24-Apr-2026 11:16:08.552 INFO [main] java.lang.reflect.Method.invoke Command line argument: -Dcatalina.ext.dirs=C:\Users\ADMIN\OneDrive\Desktop\Sem-VI\WT\WTL10\target\apache-tomee\lib
+24-Apr-2026 11:16:08.552 INFO [main] java.lang.reflect.Method.invoke Command line argument: -Dorg.apache.tomcat.util.http.ServerCookie.ALLOW_HTTP_SEPARATORS_IN_V0=true
+24-Apr-2026 11:16:08.552 INFO [main] java.lang.reflect.Method.invoke Command line argument: -ea
+24-Apr-2026 11:16:08.608 INFO [main] java.lang.reflect.Method.invoke The Apache Tomcat Native library which allows using OpenSSL was not found on the java.library.path: [C:\Program Files\Eclipse Adoptium\jdk-21.0.10.7-hotspot\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files\Eclipse Adoptium\jdk-21.0.10.7-hotspot\bin;C:\Python313\Scripts\;C:\Python313\;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\ProgramData\chocolatey\bin;C:\Users\ADMIN\OneDrive\Desktop\JAVA\jdk-24_windows-x64_bin.exe;C:\Program Files\MySQL\MySQL Server 8.0\bin;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Common Files\apache-maven-3.9.12\bin;C:\Program Files\Common Files\apache-maven-3.9.12;C:\Program Files\PostgreSQL\17\bin;C:\Program Files\Redis\;;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\MySQL\MySQL Shell 8.0\bin\;C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Scripts\;C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\;C:\Users\ADMIN\AppData\Local\Microsoft\WindowsApps;C:\Users\ADMIN\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\ADMIN\AppData\Local\Programs\cursor\resources\app\bin;C:\Program Files\MySQL\MySQL Server 8.0\bin;C:\Users\ADMIN\AppData\Local\Programs\Windsurf\bin;C:\Users\ADMIN\AppData\Local\Programs\mongosh\;C:\Program Files\JetBrains\IntelliJ IDEA 2025.3.2\bin;C:\Users\ADMIN\AppData\Local\Programs\Antigravity\bin;C:\Users\ADMIN\AppData\Roaming\npm;c:\Users\ADMIN\.antigravity\extensions\vscjava.vscode-java-debug-0.59.0-universal\bundled\scripts\noConfigScripts;.]
+24-Apr-2026 11:16:13.065 INFO [main] java.lang.reflect.Method.invoke Initializing ProtocolHandler ["http-nio-8081"]
+24-Apr-2026 11:16:14.465 INFO [main] org.apache.openejb.util.OptionsLog.info Using 'tomee.remote.support=true'
+24-Apr-2026 11:16:14.498 INFO [main] org.apache.openejb.util.OptionsLog.info Using 'openejb.jdbc.datasource-creator=org.apache.tomee.jdbc.TomEEDataSourceCreator'
+24-Apr-2026 11:16:14.821 INFO [main] org.apache.openejb.OpenEJB$Instance.<init> ********************************************************************************
+24-Apr-2026 11:16:14.823 INFO [main] org.apache.openejb.OpenEJB$Instance.<init> OpenEJB http://tomee.apache.org/
+24-Apr-2026 11:16:14.823 INFO [main] org.apache.openejb.OpenEJB$Instance.<init> Startup: Fri Apr 24 11:16:14 IST 2026
+24-Apr-2026 11:16:14.824 INFO [main] org.apache.openejb.OpenEJB$Instance.<init> Copyright 1999-2021 (C) Apache TomEE Project, All Rights Reserved.
+24-Apr-2026 11:16:14.824 INFO [main] org.apache.openejb.OpenEJB$Instance.<init> Version: 9.1.2
+24-Apr-2026 11:16:14.824 INFO [main] org.apache.openejb.OpenEJB$Instance.<init> Build date: 20231212
+24-Apr-2026 11:16:14.825 INFO [main] org.apache.openejb.OpenEJB$Instance.<init> Build time: 04:08
+24-Apr-2026 11:16:14.825 INFO [main] org.apache.openejb.OpenEJB$Instance.<init> ********************************************************************************
+24-Apr-2026 11:16:14.826 INFO [main] org.apache.openejb.OpenEJB$Instance.<init> openejb.home = C:\Users\ADMIN\OneDrive\Desktop\Sem-VI\WT\WTL10\target\apache-tomee
+24-Apr-2026 11:16:14.826 INFO [main] org.apache.openejb.OpenEJB$Instance.<init> openejb.base = C:\Users\ADMIN\OneDrive\Desktop\Sem-VI\WT\WTL10\target\apache-tomee
+24-Apr-2026 11:16:14.840 INFO [main] org.apache.openejb.cdi.CdiBuilder.initializeOWB Created new singletonService org.apache.openejb.cdi.ThreadSingletonServiceImpl@32a68f4f
+24-Apr-2026 11:16:14.861 INFO [main] org.apache.openejb.cdi.CdiBuilder.initializeOWB Succeeded in installing singleton service
+24-Apr-2026 11:16:14.982 INFO [main] org.apache.openejb.config.ConfigurationFactory.init TomEE configuration file is 'C:\Users\ADMIN\OneDrive\Desktop\Sem-VI\WT\WTL10\target\apache-tomee\conf\tomee.xml'
+24-Apr-2026 11:16:15.089 INFO [main] org.apache.openejb.config.ConfigurationFactory.configureService Configuring Service(id=Tomcat Security Service, type=SecurityService, provider-id=Tomcat Security Service)
+24-Apr-2026 11:16:15.094 INFO [main] org.apache.openejb.config.ConfigurationFactory.configureService Configuring Service(id=Default Transaction Manager, type=TransactionManager, provider-id=Default Transaction Manager)
+24-Apr-2026 11:16:15.107 INFO [main] org.apache.openejb.util.OptionsLog.info Using 'openejb.system.apps=false'
+24-Apr-2026 11:16:15.108 INFO [main] org.apache.openejb.util.OptionsLog.info Using 'openejb.deployments.classpath=false'
+24-Apr-2026 11:16:15.241 INFO [main] org.apache.openejb.assembler.classic.Assembler.createRecipe Creating TransactionManager(id=Default Transaction Manager)
+24-Apr-2026 11:16:15.517 INFO [main] org.apache.openejb.assembler.classic.Assembler.createRecipe Creating SecurityService(id=Tomcat Security Service)
+24-Apr-2026 11:16:15.848 INFO [main] org.apache.openejb.server.ServiceManager.initServer Creating ServerService(id=cxf)
+24-Apr-2026 11:16:16.525 INFO [main] org.apache.openejb.server.ServiceManager.initServer Creating ServerService(id=cxf-rs)
+24-Apr-2026 11:16:16.754 INFO [main] org.apache.openejb.server.SimpleServiceManager.start   ** Bound Services **
+24-Apr-2026 11:16:16.756 INFO [main] org.apache.openejb.server.SimpleServiceManager.printRow   NAME                 IP              PORT  
+24-Apr-2026 11:16:16.756 INFO [main] org.apache.openejb.server.SimpleServiceManager.start -------
+24-Apr-2026 11:16:16.757 INFO [main] org.apache.openejb.server.SimpleServiceManager.start Ready!
+24-Apr-2026 11:16:16.757 INFO [main] java.lang.reflect.Method.invoke Server initialization in [8703] milliseconds
+24-Apr-2026 11:16:16.892 INFO [main] org.apache.tomee.catalina.OpenEJBNamingContextListener.bindResource Importing a Tomcat Resource with id 'UserDatabase' of type 'org.apache.catalina.UserDatabase'.
+24-Apr-2026 11:16:16.893 INFO [main] org.apache.openejb.assembler.classic.Assembler.createRecipe Creating Resource(id=UserDatabase)
+24-Apr-2026 11:16:16.957 INFO [main] java.lang.reflect.Method.invoke Starting service [Catalina]
+24-Apr-2026 11:16:16.957 INFO [main] java.lang.reflect.Method.invoke Starting Servlet engine: [Apache Tomcat (TomEE)/10.0.27 (9.1.2)]
+24-Apr-2026 11:16:17.028 INFO [main] java.lang.reflect.Method.invoke Deploying web application archive [C:\Users\ADMIN\OneDrive\Desktop\Sem-VI\WT\WTL10\target\apache-tomee\webapps\bank.war]
+24-Apr-2026 11:16:17.048 INFO [main] org.apache.tomee.catalina.TomcatWebAppBuilder.init ------------------------- localhost -> /bank
+24-Apr-2026 11:16:17.057 INFO [main] org.apache.openejb.util.JarExtractor.extract Extracting jar: C:\Users\ADMIN\OneDrive\Desktop\Sem-VI\WT\WTL10\target\apache-tomee\webapps\bank.war
+24-Apr-2026 11:16:17.740 INFO [main] org.apache.openejb.util.JarExtractor.extract Extracted path: C:\Users\ADMIN\OneDrive\Desktop\Sem-VI\WT\WTL10\target\apache-tomee\webapps\bank
+24-Apr-2026 11:16:17.744 INFO [main] org.apache.openejb.util.OptionsLog.info Using 'openejb.session.manager=org.apache.tomee.catalina.session.QuickSessionManager'
+24-Apr-2026 11:16:19.295 INFO [main] org.apache.openejb.config.ConfigurationFactory.configureApplication Configuring enterprise application: C:\Users\ADMIN\OneDrive\Desktop\Sem-VI\WT\WTL10\target\apache-tomee\webapps\bank
+24-Apr-2026 11:16:19.671 INFO [main] org.apache.openejb.config.InitEjbDeployments.deploy Auto-deploying ejb BankBean: EjbDeployment(deployment-id=BankBean)
+24-Apr-2026 11:16:19.682 INFO [main] org.apache.openejb.config.ConfigurationFactory.configureService Configuring Service(id=Default Stateful Container, type=Container, provider-id=Default Stateful Container)
+24-Apr-2026 11:16:19.683 INFO [main] org.apache.openejb.config.AutoConfig.createContainer Auto-creating a container for bean BankBean: Container(type=STATEFUL, id=Default Stateful Container)
+24-Apr-2026 11:16:19.686 INFO [main] org.apache.openejb.assembler.classic.Assembler.createRecipe Creating Container(id=Default Stateful Container)
+24-Apr-2026 11:16:19.817 INFO [main] org.apache.openejb.core.stateful.SimplePassivater.init Using directory C:\Users\ADMIN\OneDrive\Desktop\Sem-VI\WT\WTL10\target\apache-tomee\temp for stateful session passivation
+24-Apr-2026 11:16:19.863 INFO [main] org.apache.openejb.config.ConfigurationFactory.configureService Configuring Service(id=Default Managed Container, type=Container, provider-id=Default Managed Container)
+24-Apr-2026 11:16:19.865 INFO [main] org.apache.openejb.config.AutoConfig.createContainer Auto-creating a container for bean bank.Comp1643646293: Container(type=MANAGED, id=Default Managed Container)
+24-Apr-2026 11:16:19.865 INFO [main] org.apache.openejb.assembler.classic.Assembler.createRecipe Creating Container(id=Default Managed Container)
+24-Apr-2026 11:16:19.884 INFO [main] org.apache.openejb.core.managed.SimplePassivater.init Using directory C:\Users\ADMIN\OneDrive\Desktop\Sem-VI\WT\WTL10\target\apache-tomee\temp for stateful session passivation
+24-Apr-2026 11:16:19.985 INFO [main] org.apache.openejb.config.AppInfoBuilder.build Enterprise application "C:\Users\ADMIN\OneDrive\Desktop\Sem-VI\WT\WTL10\target\apache-tomee\webapps\bank" loaded.
+24-Apr-2026 11:16:20.058 INFO [main] org.apache.openejb.assembler.classic.Assembler.createApplication Assembling app: C:\Users\ADMIN\OneDrive\Desktop\Sem-VI\WT\WTL10\target\apache-tomee\webapps\bank
+24-Apr-2026 11:16:20.286 INFO [main] org.apache.openejb.assembler.classic.JndiBuilder.bind Jndi(name=BankBeanLocal) --> Ejb(deployment-id=BankBean)
+24-Apr-2026 11:16:20.287 INFO [main] org.apache.openejb.assembler.classic.JndiBuilder.bind Jndi(name=global/bank/BankBean!com.bank.ejb.BankRemote) --> Ejb(deployment-id=BankBean)
+24-Apr-2026 11:16:20.291 INFO [main] org.apache.openejb.assembler.classic.JndiBuilder.bind Jndi(name=global/bank/BankBean) --> Ejb(deployment-id=BankBean)
+24-Apr-2026 11:16:20.385 INFO [main] org.apache.openejb.cdi.CdiBuilder.initSingleton Existing thread singleton service in SystemInstance(): org.apache.openejb.cdi.ThreadSingletonServiceImpl@32a68f4f
+24-Apr-2026 11:16:20.777 INFO [main] org.apache.openejb.cdi.OpenEJBLifecycle.startApplication OpenWebBeans Container is starting...
+24-Apr-2026 11:16:20.796 INFO [main] org.apache.webbeans.plugins.PluginLoader.startUp Adding OpenWebBeansPlugin : [CdiPlugin]
+24-Apr-2026 11:16:20.822 INFO [main] org.apache.openejb.cdi.CdiScanner.handleBda Using annotated mode for file:/C:/Users/ADMIN/OneDrive/Desktop/Sem-VI/WT/WTL10/target/apache-tomee/webapps/bank/WEB-INF/classes/ looking all classes to find CDI beans, maybe think to add a beans.xml if not there or add the jar to exclusions.list
+24-Apr-2026 11:16:22.481 INFO [main] org.apache.webbeans.config.BeansDeployer.validateInjectionPoints All injection points were validated successfully.
+24-Apr-2026 11:16:22.983 INFO [main] org.apache.openejb.cdi.OpenEJBLifecycle.startApplication OpenWebBeans Container has started, it took 2205 ms.
+24-Apr-2026 11:16:22.994 INFO [main] org.apache.openejb.assembler.classic.ValidatorBuilder.getConfig Ignoring XML Configuration for validator org.apache.bval.jsr.ConfigurationImpl
+24-Apr-2026 11:16:23.094 INFO [main] org.apache.openejb.assembler.classic.Assembler.startEjbs Created Ejb(deployment-id=BankBean, ejb-name=BankBean, container=Default Stateful Container)
+24-Apr-2026 11:16:23.095 INFO [main] org.apache.openejb.assembler.classic.Assembler.startEjbs Started Ejb(deployment-id=BankBean, ejb-name=BankBean, container=Default Stateful Container)
+24-Apr-2026 11:16:23.113 WARNING [main] org.apache.batchee.container.services.ServicesManager.init You didn't specify org.apache.batchee.jmx.application and JMX is already registered, skipping
+24-Apr-2026 11:16:23.117 INFO [main] org.apache.openejb.assembler.classic.Assembler.createApplication Deployed Application(path=C:\Users\ADMIN\OneDrive\Desktop\Sem-VI\WT\WTL10\target\apache-tomee\webapps\bank)
+24-Apr-2026 11:16:23.967 INFO [main] org.apache.tomee.microprofile.openapi.MicroProfileOpenApiRegistration.onStartup Registering OpenAPI servlet on /openapi for application /bank
+24-Apr-2026 11:16:23.979 INFO [main] org.apache.myfaces.ee.MyFacesContainerInitializer.onStartup Using org.apache.myfaces.ee.MyFacesContainerInitializer
+24-Apr-2026 11:16:24.131 INFO [main] org.apache.myfaces.ee.MyFacesContainerInitializer.onStartup Added FacesServlet with mappings=[/faces/*, *.jsf, *.faces, *.xhtml]
+24-Apr-2026 11:16:24.356 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+24-Apr-2026 11:16:24.406 INFO [main] org.apache.tomee.myfaces.TomEEMyFacesContainerInitializer.addListener Installing <listener>org.apache.myfaces.webapp.StartupServletContextListener</listener>
+24-Apr-2026 11:16:24.707 INFO [main] org.apache.myfaces.config.DefaultFacesConfigurationProvider.getStandardFacesConfig Reading standard config META-INF/standard-faces-config.xml
+24-Apr-2026 11:16:25.938 INFO [main] org.apache.myfaces.config.DefaultFacesConfigurationProvider.getClassloaderFacesConfig Reading config : jar:file:/C:/Users/ADMIN/OneDrive/Desktop/Sem-VI/WT/WTL10/target/apache-tomee/lib/openwebbeans-el22-2.0.27-jakarta.jar!/META-INF/faces-config.xml
+24-Apr-2026 11:16:25.951 INFO [main] org.apache.myfaces.config.DefaultFacesConfigurationProvider.getClassloaderFacesConfig Reading config : jar:file:/C:/Users/ADMIN/OneDrive/Desktop/Sem-VI/WT/WTL10/target/apache-tomee/lib/openwebbeans-jsf-2.0.27-jakarta.jar!/META-INF/faces-config.xml
+24-Apr-2026 11:16:26.452 INFO [main] org.apache.myfaces.config.LogMetaInfUtils.logArtifact Artifact 'myfaces-api' was found in version '3.0.2' from path 'file:/C:/Users/ADMIN/OneDrive/Desktop/Sem-VI/WT/WTL10/target/apache-tomee/lib/myfaces-api-3.0.2.jar'
+24-Apr-2026 11:16:26.453 INFO [main] org.apache.myfaces.config.LogMetaInfUtils.logArtifact Artifact 'myfaces-impl' was found in version '3.0.2' from path 'file:/C:/Users/ADMIN/OneDrive/Desktop/Sem-VI/WT/WTL10/target/apache-tomee/lib/myfaces-impl-3.0.2.jar'
+24-Apr-2026 11:16:26.527 INFO [main] org.apache.myfaces.util.ExternalSpecifications.lambda$static$1 MyFaces Core CDI support enabled
+24-Apr-2026 11:16:26.533 INFO [main] org.apache.myfaces.spi.impl.DefaultInjectionProviderFactory.getInjectionProvider Using InjectionProvider org.apache.myfaces.spi.impl.CDIAnnotationDelegateInjectionProvider
+24-Apr-2026 11:16:26.742 INFO [main] org.apache.myfaces.util.ExternalSpecifications.lambda$static$0 MyFaces Core Bean Validation support enabled
+24-Apr-2026 11:16:26.927 INFO [main] org.apache.myfaces.application.ApplicationImpl.getProjectStage Couldn't discover the current project stage, using Production
+24-Apr-2026 11:16:26.930 INFO [main] org.apache.myfaces.config.FacesConfigurator.handleSerialFactory Serialization provider : class org.apache.myfaces.shared_impl.util.serial.DefaultSerialFactory
+24-Apr-2026 11:16:26.970 INFO [main] org.apache.myfaces.config.annotation.DefaultLifecycleProviderFactory.getLifecycleProvider Using LifecycleProvider org.apache.myfaces.config.annotation.Tomcat7AnnotationLifecycleProvider
+24-Apr-2026 11:16:27.097 INFO [main] org.apache.myfaces.webapp.AbstractFacesInitializer.initFaces ServletContext initialized.
+24-Apr-2026 11:16:27.112 INFO [main] org.apache.myfaces.view.facelets.ViewPoolProcessor.initialize org.apache.myfaces.CACHE_EL_EXPRESSIONS web config parameter is set to "noCache". To enable view pooling this param must be set to "alwaysRecompile". View Pooling disabled.
+24-Apr-2026 11:16:27.164 INFO [main] org.apache.myfaces.webapp.StartupServletContextListener.contextInitialized MyFaces Core has started, it took [2742] ms.
+24-Apr-2026 11:16:27.679 INFO [main] java.lang.reflect.Method.invoke Deployment of web application archive [C:\Users\ADMIN\OneDrive\Desktop\Sem-VI\WT\WTL10\target\apache-tomee\webapps\bank.war] has finished in [10,649] ms
+24-Apr-2026 11:16:27.744 INFO [main] java.lang.reflect.Method.invoke Starting ProtocolHandler ["http-nio-8081"]
+24-Apr-2026 11:16:27.803 INFO [main] java.lang.reflect.Method.invoke Server startup in [11045] milliseconds
+24-Apr-2026 11:16:27.976 INFO [http-nio-8081-exec-2] org.apache.tomcat.util.http.parser.Cookie.logInvalidHeader A cookie header was received [g_state={"i_l":0,"i_ll":1776679103170,"i_e":{"enable_itp_optimization":19},"i_et":1776576854838};] that contained an invalid cookie. That cookie will be ignored.
+ Note: further occurrences of this error will be logged at DEBUG level.
+24-Apr-2026 11:37:20.025 INFO [Stateful cache] org.apache.openejb.core.stateful.StatefulContainer$StatefulCacheListener.timedOut Removing the timed-out stateful session bean instance 7747577cac878973:7f8e8bd0:19dbe06777e:-8000
+24-Apr-2026 11:48:02.956 WARNING [Catalina-utility-2] org.apache.webbeans.web.context.WebContextsService.lazyStartSessionContext Could NOT lazily initialize session context because NO active request context
+24-Apr-2026 16:46:51.968 INFO [Thread-37] java.lang.reflect.Method.invoke Pausing ProtocolHandler ["http-nio-8081"]
+24-Apr-2026 16:46:52.162 INFO [main] java.lang.reflect.Method.invoke A valid shutdown command was received via the shutdown port. Stopping the Server instance.
+24-Apr-2026 16:46:52.240 INFO [Thread-37] java.lang.reflect.Method.invoke Stopping service [Catalina]
+24-Apr-2026 16:46:52.581 INFO [Thread-37] org.apache.openejb.assembler.classic.Assembler.destroyApplication Undeploying app: C:\Users\ADMIN\OneDrive\Desktop\Sem-VI\WT\WTL10\target\apache-tomee\webapps\bank
+24-Apr-2026 16:46:52.885 WARNING [Thread-37] org.apache.catalina.loader.WebappClassLoaderBase.checkThreadLocalsForLeaks When running on Java 9 or later you need to add "--add-opens=java.base/java.lang=ALL-UNNAMED" to the JVM command line arguments to enable ThreadLocal memory leak detection. Alternatively, you can suppress this warning by disabling ThreadLocal memory leak detection.
+24-Apr-2026 16:46:52.888 WARNING [Thread-37] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesRmiTargets When running on Java 9 or later you need to add "--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED" to the JVM command line arguments to enable RMI Target memory leak detection. Alternatively, you can suppress this warning by disabling RMI Target memory leak detection.
+24-Apr-2026 16:46:52.891 INFO [Thread-37] java.lang.reflect.Method.invoke Stopping ProtocolHandler ["http-nio-8081"]
+24-Apr-2026 16:46:52.901 INFO [Thread-37] org.apache.openejb.server.SimpleServiceManager.stop Stopping server services
+24-Apr-2026 16:46:52.929 INFO [Thread-37] java.lang.reflect.Method.invoke Destroying ProtocolHandler ["http-nio-8081"]

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Write a Review - PageTurner</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+        fieldset {
+            margin-bottom: 15px;
+            border: 1px solid #aaaaaa;
+            padding: 12px;
+        }
+        legend {
+            font-weight: bold;
+            color: #7a4020;
+        }
+        label {
+            display: block;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>PageTurner</h1>
+
+    <nav>
+        <a href="index.htm">Home</a>
+        <a href="browse.htm">Browse Books</a>
+        <a href="review.htm">Write a Review</a>
+        <a href="profile.htm">My Profile</a>
+    </nav>
+
+    <h2>Write a Book Review</h2>
+
+    <section>
+        <p style="background-color: #fff3cd; padding: 8px;">
+            💡 <strong>Tip:</strong> Be honest and avoid spoilers (unless you warn readers).
+        </p>
+    </section>
+
+    <section>
+
+        <!-- name="myForm" so we can use document.myForm.fieldName -->
+        <form name="myForm" id="reviewForm" onsubmit="return validate()">
+
+            <fieldset>
+                <legend>Book Information</legend>
+
+                <label for="book-title">Book Title *</label>
+                <input type="text" id="book-title" name="Title" placeholder="e.g. The Great Gatsby" />
+
+                <label for="author">Author *</label>
+                <input type="text" id="author" name="Author" placeholder="e.g. F. Scott Fitzgerald" />
+
+                <label for="genre">Genre</label>
+                <select id="genre" name="genre">
+                    <option value="">-- Select --</option>
+                    <option>Fiction</option>
+                    <option>Fantasy</option>
+                    <option>Sci-Fi</option>
+                    <option>Self-Help</option>
+                    <option>Classic</option>
+                </select>
+
+                <label for="year">Year Published</label>
+                <input type="text" id="year" name="Year" placeholder="e.g. 2023" />
+            </fieldset>
+
+            <fieldset>
+                <legend>Your Rating *</legend>
+
+                <input type="radio" name="rating" value="5" /> ★★★★★ Masterpiece <br />
+                <input type="radio" name="rating" value="4" /> ★★★★☆ Really Good <br />
+                <input type="radio" name="rating" value="3" /> ★★★☆☆ Liked It <br />
+                <input type="radio" name="rating" value="2" /> ★★☆☆☆ Okay <br />
+                <input type="radio" name="rating" value="1" /> ★☆☆☆☆ Didn't Like It
+
+                <br /><br />
+                <label for="plot-score">Plot (1-5):</label>
+                <input type="range" id="plot-score" name="plot" min="1" max="5" value="3" style="width:150px;" />
+            </fieldset>
+
+            <fieldset>
+                <legend>Your Review</legend>
+
+                <label for="review-title">Headline *</label>
+                <input type="text" id="review-title" name="Headline" placeholder="A short title for your review" />
+
+                <label for="review-body">Review *</label>
+                <textarea id="review-body" name="Body" rows="5" cols="50"
+                    placeholder="Write your review here..."></textarea>
+
+                <br /><br />
+                <input type="checkbox" id="spoiler" name="spoiler" value="yes" />
+                <label for="spoiler" style="display:inline;">Contains Spoilers</label>
+                &nbsp;
+                <input type="checkbox" id="reread" name="reread" value="yes" />
+                <label for="reread" style="display:inline;">Would Re-read</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Reading Info</legend>
+
+                <label for="date-finished">Date Finished:</label>
+                <input type="date" id="date-finished" name="date_finished" />
+
+                <label for="read-format">How did you read it?</label>
+                <select id="read-format" name="read_format">
+                    <option value="">-- Select --</option>
+                    <option>Physical Book</option>
+                    <option>eBook / Kindle</option>
+                    <option>Audiobook</option>
+                </select>
+
+                <label for="cover-img">Upload Book Cover (optional):</label>
+                <input type="file" id="cover-img" name="cover_img" accept="image/*" />
+
+                <br /><br />
+                Reading Progress: <progress value="100" max="100"></progress> 100%
+            </fieldset>
+
+            <button type="submit">Post Review</button>
+            &nbsp;
+            <button type="reset" style="background-color: #888888;">Clear</button>
+
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 PageTurner &middot; <a href="mailto:hello@pageturner.in">hello@pageturner.in</a></p>
+    </footer>
+
+    <!--JAVASCRIPT-->
+    <script type="text/javascript">
+    <!--
+
+        function validate() {
+
+            if (document.myForm.Title.value == "") {
+                alert("Please provide the book title!");
+                document.myForm.Title.focus();
+                return false;
+            }
+            if (document.myForm.Author.value == "") {
+                alert("Please provide the author name!");
+                document.myForm.Author.focus();
+                return false;
+            }
+
+            var authorValue = document.myForm.Author.value;
+            var i = 0;
+            while (i < authorValue.length) {
+                var ch = authorValue.charAt(i);
+                if (!((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || ch == ' ' || ch == '.')) {
+                    alert("Author name can only contain letters and spaces!");
+                    document.myForm.Author.focus();
+                    return false;
+                }
+                i++;
+            }
+
+            var radios = document.getElementsByName("rating");
+            var ratingSelected = false;
+            var r = 0;
+            while (r < radios.length) {
+                if (radios[r].checked) {
+                    ratingSelected = true;
+                }
+                r++;
+            }
+            if (ratingSelected == false) {
+                alert("Please select a star rating!");
+                return false;
+            }
+
+            if (document.myForm.Headline.value == "") {
+                alert("Please provide a review headline!");
+                document.myForm.Headline.focus();
+                return false;
+            }
+            if (document.myForm.Body.value == "") {
+                alert("Please write your review!");
+                document.myForm.Body.focus();
+                return false;
+            }
+
+            if (document.myForm.Body.value.length < 20) {
+                alert("Review must be at least 20 characters long!");
+                document.myForm.Body.focus();
+                return false;
+            }
+
+            if (document.myForm.Year.value != "") {
+
+                var yearValue = document.myForm.Year.value;
+
+                if (isNaN(yearValue)) {
+                    alert("Please enter a valid year (e.g. 2023)!");
+                    document.myForm.Year.focus();
+                    return false;
+                }
+
+                if (yearValue.length != 4) {
+                    alert("Year must be exactly 4 digits (e.g. 2023)!");
+                    document.myForm.Year.focus();
+                    return false;
+                }
+
+                if (yearValue < 1000 || yearValue > 2025) {
+                    alert("Year must be between 1000 and 2025!");
+                    document.myForm.Year.focus();
+                    return false;
+                }
+            }
+
+            // --- All checks passed ---
+            alert("Your review has been posted! Thank you!");
+            return true;
+        }
+
+    //-->
+    </script>
+
+</body>
+</html>
